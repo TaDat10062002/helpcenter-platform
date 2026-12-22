@@ -79,7 +79,6 @@ export function ActivateRegistrationDialog({
     }
   }
 
-  console.log("asxaxaxaxas");
   return (
     <dialog
       ref={dialogRef}

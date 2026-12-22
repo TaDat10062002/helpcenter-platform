@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useAuth } from "@/features/auth/hooks/use-auth";
+import { passwordRules } from "@/shared/password-rules";
 import type { LoginRequest } from "../types";
 import { useNavigate } from "react-router";
 
@@ -46,13 +47,7 @@ export function useLogin() {
   });
   const passwordField = register("password", {
     required: "Vui lòng nhập mật khẩu.",
-    minLength: { value: 12, message: "Mật khẩu phải từ 12 đến 128 ký tự." },
-    maxLength: { value: 128, message: "Mật khẩu phải từ 12 đến 128 ký tự." },
-    validate: {
-      lower: (v) => /[a-z]/.test(v) || "Mật khẩu phải có chữ thường.",
-      upper: (v) => /[A-Z]/.test(v) || "Mật khẩu phải có chữ hoa.",
-      special: (v) => /[^A-Za-z0-9]/.test(v) || "Mật khẩu phải có ký tự đặc biệt.",
-    },
+    ...passwordRules,
   });
 
   return {

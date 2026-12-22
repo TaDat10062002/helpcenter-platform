@@ -27,7 +27,7 @@ Client dùng cookie session và base URL hiện có, bóc envelope `data.data`. 
 
 User giữ tên trường `avatar_url`, `tenant_id`, `createdAt`, `updatedAt`; role có thể null. Type dữ liệu bảng không chứa mật khẩu. Role null được giữ nếu không chủ động đổi. Form không có avatar; trường không đổi bỏ khỏi PATCH. Bulk chỉ xóa mềm; không xóa cứng.
 
-Tên trim, email trim/hạ chữ; mật khẩu 10–128 ký tự và không trim, không ghi log hay lưu bền vững. Đặt mật khẩu không yêu cầu mật khẩu cũ, không đăng xuất SUPERADMIN và không thu hồi session user; áp dụng cho lần đăng nhập tiếp theo.
+Tên trim, email trim/hạ chữ; mật khẩu 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt, không trim, không ghi log hay lưu bền vững. Đặt mật khẩu không yêu cầu mật khẩu cũ, không đăng xuất SUPERADMIN và không thu hồi session user; áp dụng cho lần đăng nhập tiếp theo.
 
 Ngày lọc gửi nguyên YYYY-MM-DD, backend tính lịch Asia/Ho_Chi_Minh. Bộ lọc kết hợp AND; ngày sai/khoảng đảo và UUID tenant sai không được gửi. Nhãn tenant dùng dữ liệu cursor đã tải hoặc ID thật; form giữ tenant hiện tại ngoài ACTIVE. ADMIN khóa tenant theo role từ GET chi tiết. Backend quyết định điều kiện gói/hạn mức và ADMIN ACTIVE duy nhất; danh sách ACTIVE không đảm bảo còn suất.
 

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { PASSWORD_HINT, passwordRules } from "@/shared/password-rules";
 import { loginService } from "../services/login.service";
 import type { ResetPasswordFields } from "../types";
 
@@ -84,14 +85,7 @@ export function ResetPasswordForm() {
                   }
                   {...register("newPassword", {
                     required: "Vui lòng nhập mật khẩu mới.",
-                    minLength: {
-                      value: 10,
-                      message: "Mật khẩu cần có ít nhất 12 ký tự.",
-                    },
-                    maxLength: {
-                      value: 128,
-                      message: "Mật khẩu không được quá 128 ký tự.",
-                    },
+                    ...passwordRules,
                   })}
                 />
                 <button
@@ -104,7 +98,7 @@ export function ResetPasswordForm() {
                 </button>
               </div>
               <p id="password-hint" className="mt-[7px] text-[11px] text-[#899a90]">
-                Mật khẩu cần có từ 10 đến 128 ký tự.
+                {PASSWORD_HINT}
               </p>
               {errors.newPassword && (
                 <p id="new-password-error" className="mt-[7px] text-xs text-[#b42318]" role="alert">

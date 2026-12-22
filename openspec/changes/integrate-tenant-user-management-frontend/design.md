@@ -63,7 +63,7 @@ GET chi tiết trước mở form và xóa dữ liệu sửa khi đóng. DELETED
 
 Lỗi API hiển thị bằng toast theo mã lỗi trong `features/users/errors`, giữ form/target để sửa lại. Với 404 báo bản ghi mất và refresh; với 401/403 báo lỗi quyền/phiên theo cơ chế sẵn có, không thêm luồng session mới.
 
-Mật khẩu kiểm tra 10–128 ký tự, không trim, không yêu cầu mật khẩu cũ. Backend yêu cầu 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt, nên mật khẩu qua được form vẫn có thể bị từ chối. Không log payload/lưu localStorage/URL; reset khi đóng và thành công, mở lần sau luôn rỗng. Thông báo mật khẩu mới dùng cho lần đăng nhập tiếp theo, không đăng xuất SUPERADMIN hoặc hứa thu hồi session của user. Backend tiếp tục quyết định hạn mức và điều kiện tenant/gói khi tạo/restore; không lấy sự hiện diện trong cursor làm dấu hiệu còn suất.
+Mật khẩu kiểm tra 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt như backend (`src/shared/password-rules.ts`), không trim, không yêu cầu mật khẩu cũ. Không log payload/lưu localStorage/URL; reset khi đóng và thành công, mở lần sau luôn rỗng. Thông báo mật khẩu mới dùng cho lần đăng nhập tiếp theo, không đăng xuất SUPERADMIN hoặc hứa thu hồi session của user. Backend tiếp tục quyết định hạn mức và điều kiện tenant/gói khi tạo/restore; không lấy sự hiện diện trong cursor làm dấu hiệu còn suất.
 
 ### 6. UI và xác minh
 
@@ -73,7 +73,6 @@ Theo cách trình bày bảng/toolbar/dialog của các trang trước, tái s�
 
 - [API thực tế chưa sẵn sàng hoặc migration chưa áp] → Chỉ kiểm tra frontend bằng dữ liệu mô phỏng khi cần, ghi rõ giới hạn; không tự chạy migration, test DB hoặc Docker.
 - [Nhãn tenant không có trong response user] → Cache cục bộ nhãn từ cursor, fallback ID; không gọi hàng loạt hoặc sửa BE.
-- [Form mật khẩu lỏng hơn backend] → Người quản trị chỉ biết sau khi gửi, với thông báo lỗi chung; cần chỉnh form ở change riêng.
 - [Mật khẩu còn trong form đã đóng] → Reset ở mọi đường đóng/thành công; kiểm tra mở lại và không lưu vào state trang.
 - [Response cũ hoặc thao tác trên dòng cũ] → Query key/cleanup, trạng thái refreshing, khóa mutation khi dữ liệu chưa xác nhận.
 - [Form đang sửa thì role/status server thay đổi] → Server là nguồn quyết định, hiển thị 404/409 và cho tải lại; không chia request để vượt ràng buộc.

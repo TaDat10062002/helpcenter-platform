@@ -200,7 +200,7 @@ try {
   assert.deepEqual(requests.filter((r) => r.method === "PATCH" && r.path === `/users/${uid}`).at(-1).payload, { name: "Nguyễn Bình" });
 
   await click("Tạo user"); await waitFor("document.querySelector('dialog[open]')");
-  await input("user-name", " User Mới "); await input("user-email", " NEW@EXAMPLE.COM "); await input("user-password", " ".repeat(10)); await input("user-role", "EDITOR");
+  await input("user-name", " User Mới "); await input("user-email", " NEW@EXAMPLE.COM "); await input("user-password", " Mat-khau-moi "); await input("user-role", "EDITOR");
   const tenantCalls = requests.filter((r) => r.path === '/tenants/active').length;
   await evaluate("document.getElementById('user-tenant_id').focus()");
   await pause(100);
@@ -240,7 +240,7 @@ try {
   await input('user-confirmPassword', 'different-password');
   await click("Tạo user", dialog); await expectError("Mật khẩu xác nhận không khớp.");
   assert.equal(requests.filter((r) => r.path === '/users' && r.method === 'POST').length, createsBeforeConfirmation);
-  await input('user-confirmPassword', ' '.repeat(10));
+  await input('user-confirmPassword', ' Mat-khau-moi ');
   failure = { method: "POST", status: 409, message: "Tenant user limit reached." };
   await click("Tạo user", dialog); await expectError("Tenant user limit reached.");
   assert.equal(await evaluate("document.getElementById('user-name').value"), " User Mới ");
@@ -272,10 +272,10 @@ try {
   user = { ...user, name: "User Mới" }; await reload();
 
   await click("Đặt mật khẩu"); await waitFor("document.querySelector('#user-new-password')");
-  await input("user-new-password", "short"); await click("Đặt mật khẩu", dialog); await expectError("ít nhất 10");
+  await input("user-new-password", "short"); await click("Đặt mật khẩu", dialog); await expectError("từ 12 đến 128");
   await click("Đóng", dialog); await click("Đặt mật khẩu"); await waitFor("document.querySelector('#user-new-password')");
   assert.equal(await evaluate("document.getElementById('user-new-password').value"), "");
-  await input("user-new-password", " ".repeat(10));
+  await input("user-new-password", " Mat-khau-moi ");
   failure = { method: "PATCH", status: 409, message: "User status does not allow this operation." };
   await click("Đặt mật khẩu", dialog); await expectError("User status does not allow this operation.");
   await click("Đặt mật khẩu", dialog); await loaded();

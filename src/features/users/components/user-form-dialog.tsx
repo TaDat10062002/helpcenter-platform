@@ -4,6 +4,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/password-input";
+import { passwordRules } from "@/shared/password-rules";
 import {
   selectClassName,
   userStatusLabel,
@@ -228,20 +229,13 @@ export function UserFormDialog({
                   htmlFor="user-password"
                   className="mb-2 block text-sm font-medium"
                 >
-                  Mật khẩu * (10–128 ký tự)
+                  Mật khẩu * (12–128 ký tự)
                 </label>
                 <PasswordInput
                   id="user-password"
                   autoComplete="new-password"
                   {...register("password", {
-                    minLength: {
-                      value: 10,
-                      message: "Mật khẩu cần ít nhất 10 ký tự.",
-                    },
-                    maxLength: {
-                      value: 128,
-                      message: "Mật khẩu tối đa 128 ký tự.",
-                    },
+                    ...passwordRules,
                     required: "Vui lòng nhập mật khẩu.",
                     deps: ["confirmPassword"],
                   })}

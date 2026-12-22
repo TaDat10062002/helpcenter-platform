@@ -88,7 +88,7 @@ Mở chi tiết/sửa MUST gọi `GET /api/v1/users/:id` trước khi đưa dữ
 - **THEN** giao diện gửi PATCH chỉ với role_id; tên vẫn bị khóa.
 
 ### Requirement: Tạo user
-Form tạo MUST gửi `POST /api/v1/users` với name, email, password, tenant_id và role_id; không gửi avatar/status hoặc trường ngoài hợp đồng. Role MUST chọn từ danh sách role của tenant đã chọn. Tên MUST trim, email MUST trim/hạ chữ, mật khẩu MUST dài 10–128 ký tự, khớp ô xác nhận và không được trim. Tạo thành công MUST lấy trạng thái ACTIVE từ backend và tải lại danh sách.
+Form tạo MUST gửi `POST /api/v1/users` với name, email, password, tenant_id và role_id; không gửi avatar/status hoặc trường ngoài hợp đồng. Role MUST chọn từ danh sách role của tenant đã chọn. Tên MUST trim, email MUST trim/hạ chữ, mật khẩu MUST dài 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt, khớp ô xác nhận và không được trim. Tạo thành công MUST lấy trạng thái ACTIVE từ backend và tải lại danh sách.
 
 #### Scenario: Tạo thành công
 - **WHEN** dữ liệu hợp lệ và backend xác nhận tạo
@@ -151,7 +151,7 @@ Giao diện MUST cho chọn tối đa 100 user trên trang; xóa mềm qua `POST
 - **THEN** không user nào trong lô được khôi phục, dialog vẫn mở với thông báo lỗi và không báo thành công.
 
 ### Requirement: Đặt mật khẩu trực tiếp
-Giao diện MUST có dialog riêng gửi `{ newPassword }` qua `PATCH /api/v1/users/:id/password` cho user chưa DELETED, dài 10–128 ký tự và không yêu cầu mật khẩu cũ; quy tắc còn lại do backend kiểm tra. Mật khẩu MUST không lưu bền vững hoặc ghi log, MUST được xóa khỏi state khi đóng/thành công. Giao diện MUST không tuyên bố session user đã bị thu hồi.
+Giao diện MUST có dialog riêng gửi `{ newPassword }` qua `PATCH /api/v1/users/:id/password` cho user chưa DELETED, dài 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt, không yêu cầu mật khẩu cũ. Mật khẩu MUST không lưu bền vững hoặc ghi log, MUST được xóa khỏi state khi đóng/thành công. Giao diện MUST không tuyên bố session user đã bị thu hồi.
 
 #### Scenario: Đặt mật khẩu thành công
 - **WHEN** API xác nhận đặt mật khẩu

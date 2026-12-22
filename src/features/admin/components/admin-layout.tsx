@@ -20,6 +20,7 @@ import { PasswordInput } from "@/components/password-input";
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { AuthLoading } from "@/features/auth/components/auth-loading";
 import { useAuthLoadingDelay } from "@/features/auth/hooks/use-auth-loading-delay";
+import { getPasswordError, PASSWORD_HINT } from "@/shared/password-rules";
 
 export function AdminLayout() {
   const { user, updateName, updatePassword, logout: signOut } = useAuth();
@@ -65,14 +66,11 @@ export function AdminLayout() {
   }
   async function savePassword(event: React.FormEvent) {
     event.preventDefault();
-    if (
-      !currentPassword ||
-      newPassword.length < 10 ||
-      newPassword.length > 128
-    ) {
-      setFormError(
-        "Nhập mật khẩu hiện tại và mật khẩu mới dài từ 10 đến 128 ký tự.",
-      );
+    const invalid = currentPassword
+      ? getPasswordError(newPassword)
+      : "Vui lòng nhập mật khẩu hiện tại.";
+    if (invalid) {
+      setFormError(invalid);
       return;
     }
     setBusy(true);
@@ -370,7 +368,7 @@ export function AdminLayout() {
                     onChange={(event) => setNewPassword(event.target.value)}
                   />
                   <p className="mt-[7px] text-[11px] text-[#899a90]">
-                    Từ 10 đến 128 ký tự.
+                    {PASSWORD_HINT}
                   </p>
                 </div>
               </>

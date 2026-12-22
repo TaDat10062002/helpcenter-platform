@@ -24,7 +24,7 @@ Chỉ triển khai frontend. Không test database, không dùng Docker, không c
 ## 4. Tạo, xem và sửa user
 
 - [x] 4.1 Tạo form/dialog React Hook Form với GET chi tiết trước xem/sửa, DELETED chỉ đọc (ADMIN DELETED đổi được role); kiểm tra 404 không mở dữ liệu cũ, chi tiết role null và tenant hiện tại được giữ, label/focus/error phù hợp.
-- [x] 4.2 Nối tạo name/email/password/tenant_id/role_id, trim tên/email và hạ chữ email, mật khẩu 10–128 không trim, có ô xác nhận; role tải theo tenant; payload không có avatar/status, chặn click lặp, thành công xóa form/reset bộ lọc và 409 giữ form với thông báo theo mã lỗi.
+- [x] 4.2 Nối tạo name/email/password/tenant_id/role_id, trim tên/email và hạ chữ email, mật khẩu 12–128 không trim, có ô xác nhận; role tải theo tenant; payload không có avatar/status, chặn click lặp, thành công xóa form/reset bộ lọc và 409 giữ form với thông báo theo mã lỗi.
 - [x] 4.3 Nối PATCH chỉ gửi name/role_id đã đổi, giữ role null nếu không đổi và chặn PATCH rỗng; lỗi giữ giá trị chưa lưu.
 - [x] 4.4 Khóa ô tenant và email với user đã có, kèm lời giải thích không chuyển được sang tenant khác.
 - [x] 4.5 Ghi checklist form/detail với payload đã loại thông tin nhạy cảm vào tài liệu feature; đối chiếu các lỗi email, thiếu gói, hạn mức và ADMIN theo mã lỗi backend.
@@ -33,7 +33,7 @@ Chỉ triển khai frontend. Không test database, không dùng Docker, không c
 
 - [x] 5.1 Nối ACTIVE/INACTIVE qua route status có xác nhận, chỉ hiển thị như đã lưu sau thành công và khóa gửi lặp; kích hoạt ADMIN gặp 409 giữ trạng thái cũ, DELETED không có thao tác status, tenant EXCEEDED khóa công tắc.
 - [x] 5.2 Thêm xác nhận xóa mềm/khôi phục hàng loạt (tối đa 100, một user cũng dùng luồng này), quản lý busy/error/target; restore thành ACTIVE, lỗi giữ nguyên cả lô và báo trong dialog.
-- [x] 5.3 Thêm dialog đặt mật khẩu riêng `{ newPassword }`, validation 10–128, xóa state khi đóng/thành công và không log/lưu bền vững; kiểm tra mở lại rỗng, không yêu cầu mật khẩu cũ, DELETED bị chặn, lỗi giữ dialog và thành công không đăng xuất SUPERADMIN hay hứa thu hồi session.
+- [x] 5.3 Thêm dialog đặt mật khẩu riêng `{ newPassword }`, validation 12–128, xóa state khi đóng/thành công và không log/lưu bền vững; kiểm tra mở lại rỗng, không yêu cầu mật khẩu cũ, DELETED bị chặn, lỗi giữ dialog và thành công không đăng xuất SUPERADMIN hay hứa thu hồi session.
 - [x] 5.4 Xác minh phản hồi 401/403/404/409/lỗi mạng và tải lại danh sách sau mutation, tách lỗi refresh khỏi ghi đã thành công; ghi checklist vòng đời/mật khẩu và giới hạn xác minh vào tài liệu feature mà không lưu mật khẩu hoặc bản băm.
 
 ## 6. Kiểm tra tích hợp trước bàn giao

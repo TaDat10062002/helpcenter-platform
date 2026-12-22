@@ -16,7 +16,7 @@ Frontend dùng React Router và Axios có `withCredentials`; luồng login lấy
 2. Phân biệt lỗi 401 với lỗi mạng/server: 401 về login, lỗi khác hiện thông báo và cho thử lại. Role khác hoặc null hiện thông báo không có quyền và bị chặn truy cập admin; nếu vừa đăng nhập ở form này thì frontend gọi logout để kết thúc session. Chỉ chuyển vào admin sau khi đã xác nhận role `SUPERADMIN`. Không thay đổi điều kiện đăng nhập chung của backend. Các route API nghiệp vụ tương lai phải kiểm tra quyền ở server vì route frontend không phải ranh giới bảo mật.
 3. Layout dùng nested route, sidebar có điều khiển đóng mở và menu hồ sơ ở navbar; sidebar có năm mục Quản lý gói, Quản lý tenant, Quản lý gói thuê, Quản lý user, Quản lý role; trang `/admin` là placeholder, không giả lập dữ liệu hoặc chức năng. Dùng component shadcn sẵn có hoặc bổ sung theo cấu hình dự án, đảm bảo focus, nhãn và kích thước màn hình nhỏ.
 4. Gọi API cập nhật tên, đổi mật khẩu và logout theo hợp đồng hiện có. Cập nhật danh tính hiển thị sau khi lưu tên; đổi mật khẩu thành công xóa trạng thái frontend và về login vì server hủy session. Logout thành công cũng xóa trạng thái và về login. Lỗi được hiển thị, không báo thành công giả.
-5. Áp dụng validation mật khẩu theo hợp đồng backend thực tế; DTO yêu cầu 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt. Form đăng nhập kiểm tra đủ các điều kiện này; form đổi và đặt lại mật khẩu mới chỉ kiểm tra độ dài 10–128, phần còn lại do backend từ chối và hiện lỗi chung.
+5. Áp dụng validation mật khẩu theo hợp đồng backend thực tế; DTO yêu cầu 12–128 ký tự, có chữ thường, chữ hoa và ký tự đặc biệt. Mọi form mật khẩu kiểm tra đủ các điều kiện này qua `src/shared/password-rules.ts`.
 
 ## Risks / Trade-offs
 
