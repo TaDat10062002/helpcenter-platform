@@ -9,8 +9,7 @@ dist/
 .env.*
 !.env.example
 
-# Agent and OpenSpec files
+# Agent files
 .agents/
 .agent/
 .codex/
-openspec/
