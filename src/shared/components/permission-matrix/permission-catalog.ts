@@ -10,6 +10,8 @@ const groupNames: Record<string, string> = {
   media: "Thư viện media",
   settings: "Cài đặt",
   chatbot: "Chatbot AI",
+  faq_category: "Danh mục FAQ",
+  faq: "FAQ",
 };
 
 export function groupPermissionCatalog(
